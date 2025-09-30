@@ -1,23 +1,263 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Amplify HTML Demo</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Awesome Portfolio</title>
     <style>
-        body { 
-            font-family: Arial, sans-serif; 
-            padding: 40px;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
             text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 50px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+        }
+
+        .card-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .counter-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .counter-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .counter-display {
+            font-size: 4em;
+            color: #667eea;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            min-height: 100vh;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
         }
-        h1 { font-size: 3em; margin-bottom: 20px; }
-        p { font-size: 1.2em; }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .footer {
+            text-align: center;
+            color: #666;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #eee;
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
     </style>
 </head>
 <body>
-    <h1>🚀 Hello from AWS Amplify!</h1>
-    <p>This is a static HTML site deployed directly from GitHub.</p>
-    <p>No local setup needed!</p>
+    <div class="container">
+        <div class="header">
+            <div class="profile-img pulse">🚀</div>
+            <h1>Welcome to My Page</h1>
+            <p class="subtitle">Deployed with AWS Amplify | Built with Love</p>
+        </div>
+
+        <div class="card-grid">
+            <div class="card" onclick="showAlert('Projects')">
+                <div class="card-icon">💼</div>
+                <h3>Projects</h3>
+                <p>View my work</p>
+            </div>
+            <div class="card" onclick="showAlert('Skills')">
+                <div class="card-icon">⚡</div>
+                <h3>Skills</h3>
+                <p>What I know</p>
+            </div>
+            <div class="card" onclick="showAlert('Contact')">
+                <div class="card-icon">📧</div>
+                <h3>Contact</h3>
+                <p>Get in touch</p>
+            </div>
+        </div>
+
+        <div class="counter-section">
+            <h2>Interactive Counter</h2>
+            <div class="counter-display" id="counter">0</div>
+            <div class="button-group">
+                <button onclick="increment()">➕ Add</button>
+                <button onclick="decrement()">➖ Subtract</button>
+                <button onclick="reset()">🔄 Reset</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>🌟 Hosted on AWS Amplify | Updated via GitHub CI/CD</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">Last Updated: <span id="date"></span></p>
+        </div>
+    </div>
+
+    <script>
+        let count = 0;
+
+        function increment() {
+            count++;
+            updateCounter();
+        }
+
+        function decrement() {
+            count--;
+            updateCounter();
+        }
+
+        function reset() {
+            count = 0;
+            updateCounter();
+        }
+
+        function updateCounter() {
+            const counterEl = document.getElementById('counter');
+            counterEl.textContent = count;
+            counterEl.style.transform = 'scale(1.2)';
+            setTimeout(() => {
+                counterEl.style.transform = 'scale(1)';
+            }, 200);
+        }
+
+        function showAlert(section) {
+            alert(`You clicked on ${section}! This could navigate to a new page or show more content.`);
+        }
+
+        // Display current date
+        document.getElementById('date').textContent = new Date().toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+    </script>
 </body>
 </html>
